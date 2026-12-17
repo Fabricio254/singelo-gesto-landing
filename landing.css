@@ -476,3 +476,11 @@ h2 { font-size: clamp(2rem, 3.6vw, 3.4rem); }
   }
   .occasion-item:last-child { border-bottom: 0; }
 }
+.page-links { list-style: none; margin: 0; padding: 0; }
+.page-links li { border-bottom: 1px solid var(--line); }
+.page-links a { color: var(--green-dark); display: block; font-weight: 700; padding: 14px 0; text-decoration: none; }
+.page-links a:hover { color: var(--gold); }
+.content-section { border-top: 1px solid var(--line); padding-bottom: 72px; padding-top: 56px; }
+.content-section p { color: var(--muted); line-height: 1.8; max-width: 760px; }
+.content-section h2 { margin-bottom: 24px; }
+.related-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
