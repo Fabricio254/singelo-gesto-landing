@@ -627,3 +627,23 @@ img { max-width: 100%; }
     height: min(64vw, 48vh) !important;
   }
 }
+
+/* Correcao mobile secoes titulo+conteudo — 18/12/2026: empilhar, sem sobreposicao */
+@media (max-width: 900px) {
+  .seo-terms { display: block; }
+  .seo-terms > div { max-width: none; }
+  .seo-terms .page-links { margin-top: 28px; }
+}
+@media (max-width: 640px) {
+  .intro, .cafe-manha-heading, .cafe-manha-content, .gallery-heading,
+  .portfolio-heading, .occasions-heading, .como-pedir-heading,
+  .mais-pedidos-heading, .order-content > div { max-width: none; }
+  .seo-terms h2, .intro h2 { overflow-wrap: break-word; }
+  .page-links a { padding: 14px 0; }
+}
+@media (max-width: 640px) {
+  .availability-dot { flex: none; }
+  .site-footer { padding-bottom: 104px; }
+  .footer-contact { flex-wrap: wrap; }
+  .order-content .button { width: 100%; }
+}
