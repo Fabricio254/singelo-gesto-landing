@@ -603,3 +603,27 @@ img { max-width: 100%; }
   .mais-pedidos-grid .photo-card:last-child { grid-column: span 2; }
   .mais-pedidos-grid .photo-card:last-child img { aspect-ratio: 3 / 2; }
 }
+
+/* Correcao mobile fotos v3 — 18/12/2026: altura travada, sem depender de aspect-ratio */
+@media (max-width: 640px) {
+  .photo-grid,
+  .mais-pedidos-grid { align-items: start; }
+  .photo-card { height: auto; min-height: 0; }
+  .photo-card div { flex: none; }
+  .photo-card img,
+  .mais-pedidos-grid .photo-card img {
+    aspect-ratio: auto;
+    display: block;
+    flex: none;
+    height: min(56vw, 48vh) !important;
+    max-height: 48vh;
+    max-width: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+    width: 100% !important;
+  }
+  .photo-card.featured img,
+  .mais-pedidos-grid .photo-card:last-child img {
+    height: min(64vw, 48vh) !important;
+  }
+}
