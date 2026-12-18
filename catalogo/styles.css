@@ -21,3 +21,6 @@
 .como-pedir-steps li{margin:6px 0}
 .como-pedir p{margin:8px 0 0}
 @media(max-width:640px){.catalog-controls{grid-template-columns:1fr}}
+/* Cards/miniaturas ocultados por foto quebrada: .card{display:flex} e
+   .thumb{display:block} sobrescrevem o [hidden] do navegador. */
+.card[hidden],.thumb[hidden]{display:none!important}

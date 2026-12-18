@@ -196,9 +196,15 @@ function render() {
       ? `<details class="description-more"><summary>Ver composição completa</summary><p>${escapeHtml(fullDescription)}</p></details>` : "";
     return `<article class="card">${media}${thumbs}<div class="card-body"><h3>${escapeHtml(displayText(product.title || "Produto"))}</h3>${description ? `<p class="description">${escapeHtml(description)}</p>` : ""}${more}<p class="product-seo">${escapeHtml(seo)}</p><div class="meta"><span class="price">${escapeHtml(money(product.price))}</span><span class="category">${escapeHtml(categoryLabel(product))}</span></div><a class="product-button" href="${escapeAttr(whatsappUrl(product))}" target="_blank" rel="noopener" onclick="return gtag_report_whatsapp_conversion(this.href);">${WHATSAPP_ICON} Pedir esta pelo WhatsApp</a></div></article>`;
   }).join("");
-  productsEl.querySelectorAll("img.card-image").forEach(image => image.addEventListener("error", imageError));
-  productsEl.querySelectorAll(".thumb img").forEach(image =>
-    image.addEventListener("error", () => image.closest(".thumb").hidden = true, { once: true }));
+  productsEl.querySelectorAll("img.card-image").forEach(image => {
+    image.addEventListener("error", imageError);
+    // Foto já quebrada em cache pode ter falhado antes do listener existir.
+    if (image.complete && image.naturalWidth === 0) imageError({ currentTarget: image });
+  });
+  productsEl.querySelectorAll(".thumb img").forEach(image => {
+    image.addEventListener("error", () => image.closest(".thumb").hidden = true, { once: true });
+    if (image.complete && image.naturalWidth === 0) image.closest(".thumb").hidden = true;
+  });
 }
 function syncUrl() {
   const url = new URL(window.location.href);
