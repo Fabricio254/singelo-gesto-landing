@@ -512,3 +512,19 @@ a.photo-card:hover { box-shadow: 0 14px 30px rgba(38,58,49,.12); transform: tran
   .como-pedir-steps { grid-template-columns: 1fr; }
   .top-strip, .recess-banner { font-size: .8rem; }
 }
+
+/* Mais pedidos — top 5 real de vendas (sem numeros expostos) */
+.mais-pedidos { border-top: 1px solid var(--line); padding-bottom: 88px; padding-top: 56px; }
+.mais-pedidos-heading { max-width: 700px; }
+.mais-pedidos-heading p:last-child { color: var(--muted); line-height: 1.7; }
+.mais-pedidos-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 900px) {
+  .mais-pedidos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mais-pedidos-grid .photo-card:last-child { grid-column: span 2; }
+  .mais-pedidos-grid .photo-card:last-child img { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 540px) {
+  .mais-pedidos-grid { grid-template-columns: 1fr; }
+  .mais-pedidos-grid .photo-card:last-child { grid-column: span 1; }
+  .mais-pedidos-grid .photo-card:last-child img { aspect-ratio: 4 / 5; }
+}
