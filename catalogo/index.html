@@ -37,8 +37,23 @@
   }
   </script>
   <link rel="stylesheet" href="styles.css">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1RK3PN4WN5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-1RK3PN4WN5');
+    function gtag_report_whatsapp_conversion(url) {
+      var callback = function () { if (typeof url !== 'undefined') { window.location = url; } };
+      gtag('event', 'conversion', { 'send_to': 'AW-410358850/pb98CNvTtOMcEMKo1sMB', 'event_callback': callback });
+      return false;
+    }
+  </script>
 </head>
 <body>
+  <!-- AVISO DE RECESSO: para desligar, apague este bloco (ou troque data-aviso="ligado" por "desligado" e adicione hidden). -->
+  <div class="recess-banner" data-aviso="ligado" role="note"><strong>Recesso de 23 a 28/12.</strong> Retornamos em 29/12, em horário de atendimento. Agradecemos a compreensão e desejamos um Natal cheio de amor!</div>
   <header class="topbar">
     <div class="brand">
       <div class="brand-mark" aria-hidden="true">SG</div>
@@ -47,13 +62,13 @@
         <h1>Catálogo de presentes</h1>
       </div>
     </div>
-    <a class="header-whatsapp" href="https://wa.me/5527998622049" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="header-whatsapp" href="https://wa.me/5527998622049" target="_blank" rel="noopener" onclick="return gtag_report_whatsapp_conversion(this.href);">WhatsApp</a>
   </header>
   <main>
     <section class="intro" aria-labelledby="intro-title">
       <div>
         <h2 id="intro-title">Escolha sua cesta ou presente personalizado</h2>
-        <p>Cestas de café da manhã, cestas de presente e presentes personalizados para aniversário, maternidade, casamento e datas especiais, com entrega em Vila Velha, Vitória, Cariacica e Serra. Selecione uma ocasião e fale conosco pelo WhatsApp — cestas a partir de R$ 129,90. Pedidos com 48h de antecedência. A entrega é feita por motorista parceiro, com taxa calculada pela quilometragem. Não trabalhamos domingos e feriados.</p>
+        <p>Cestas de café da manhã, cestas de presente e presentes personalizados para aniversário, maternidade, casamento e datas especiais, com entrega em Vila Velha, Vitória, Cariacica e Serra. Selecione uma ocasião e fale conosco pelo WhatsApp — cestas a partir de R$ 129,90. Pedidos com 48h de antecedência. A entrega é feita por motoristas parceiros, com taxa conforme a região/distância. Atendimento seg a sex, 9h às 17h | sáb, 9h às 13h. Domingo e feriados sem atendimento.</p>
       </div>
     </section>
     <section class="static-products" aria-labelledby="static-products-title">
@@ -85,7 +100,30 @@
       <button class="filter" data-category="Casamento e noivado">Casamento e noivado</button>
       <button class="filter" data-category="Flores e mimos">Flores e mimos</button>
       <button class="filter" data-category="Datas especiais">Datas especiais</button>
+      <button class="filter" data-category="Outros">Outros</button>
     </nav>
+
+    <section class="catalog-controls" aria-label="Busca e filtros do catálogo">
+      <label class="control-search">Buscar
+        <input type="search" id="search" placeholder="Ex.: café da manhã, aniversário, flores..." autocomplete="off">
+      </label>
+      <label>Faixa de preço
+        <select id="price-range">
+          <option value="todas">Todas</option>
+          <option value="ate-200">Até R$ 200</option>
+          <option value="200-350">R$ 200 a R$ 350</option>
+          <option value="acima-350">Acima de R$ 350</option>
+        </select>
+      </label>
+      <label>Ordenar por
+        <select id="sort">
+          <option value="padrao">Padrão</option>
+          <option value="menor-preco">Menor preço</option>
+          <option value="maior-preco">Maior preço</option>
+          <option value="nome">Nome (A–Z)</option>
+        </select>
+      </label>
+    </section>
     <section class="status" id="status" role="status">Carregando catálogo...</section>
     <section class="grid" id="products" aria-live="polite"></section>
     <noscript>
@@ -93,14 +131,27 @@
         Para ver o catálogo completo, habilite o JavaScript ou fale com a Singelo Gesto pelo WhatsApp: (27) 99862-2049.
       </section>
     </noscript>
+
+    <section class="como-pedir" aria-labelledby="como-pedir-title">
+      <h2 id="como-pedir-title">Como pedir</h2>
+      <ol class="como-pedir-steps">
+        <li>Escolha a cesta/box no catálogo.</li>
+        <li>Toque em <strong>“Pedir esta pelo WhatsApp”</strong>.</li>
+        <li>Informe data, cidade/bairro e ocasião.</li>
+        <li>Confirmamos disponibilidade, taxa de entrega e pagamento.</li>
+      </ol>
+      <p><strong>Prazo:</strong> pedidos com 48h de antecedência. <strong>Atendimento:</strong> seg a sex, 9h às 17h | sáb, 9h às 13h. Domingo e feriados sem atendimento.</p>
+      <p><strong>Entrega:</strong> Vila Velha, Vitória, Cariacica e Serra, por motoristas parceiros, com taxa conforme a região/distância. <strong>Pagamento:</strong> Pix, PicPay ou cartão de crédito via link, com taxa administrativa e parcelamento em até 6x com juros da operadora.</p>
+    </section>
     <section class="seo-copy" aria-labelledby="seo-title">
       <h2 id="seo-title">Cestas e presentes personalizados na Grande Vitória</h2>
       <p>A Singelo Gesto prepara <a href="/cestas-personalizadas/">cestas personalizadas</a>, cestas de café da manhã e presentes criativos para aniversário, maternidade, casamento, noivado, formatura e datas especiais como Dia das Mães, Dia dos Pais e Dia dos Namorados.</p>
-      <p>Entregamos em <a href="/cesta-de-cafe-da-manha-vila-velha/">Vila Velha</a>, <a href="/cesta-de-cafe-da-manha-serra/">Serra</a>, Vitória e Cariacica. Cestas a partir de R$ 129,90. Pedidos com 48h de antecedência. A entrega é feita por motorista parceiro, com taxa calculada pela quilometragem. Não trabalhamos domingos e feriados. Consulte a personalização pelo WhatsApp.</p>
+      <p>Entregamos em <a href="/cesta-de-cafe-da-manha-vila-velha/">Vila Velha</a>, <a href="/cesta-de-cafe-da-manha-serra/">Serra</a>, Vitória e Cariacica. Cestas a partir de R$ 129,90. Pedidos com 48h de antecedência. A entrega é feita por motoristas parceiros, com taxa conforme a região/distância. Atendimento seg a sex, 9h às 17h | sáb, 9h às 13h. Domingo e feriados sem atendimento. Consulte a personalização pelo WhatsApp.</p>
     </section>
   </main>
   <footer>
-    <p>Atendimento e entregas em Vila Velha, Vitória, Cariacica e Serra. Cestas a partir de R$ 129,90. Pedidos com 48h de antecedência. A entrega é feita por motorista parceiro, com taxa calculada pela quilometragem. Não trabalhamos domingos e feriados. Consulte a personalização pelo WhatsApp: <a href="https://wa.me/5527998622049">(27) 99862-2049</a>.</p>
+    <p>Atendimento e entregas em Vila Velha, Vitória, Cariacica e Serra. Cestas a partir de R$ 129,90. Pedidos com 48h de antecedência. A entrega é feita por motoristas parceiros, com taxa conforme a região/distância. Atendimento seg a sex, 9h às 17h | sáb, 9h às 13h. Domingo e feriados sem atendimento. Consulte a personalização pelo WhatsApp: <a href="https://wa.me/5527998622049">(27) 99862-2049</a>.</p>
+      <p><strong>Pagamento:</strong> Pix, PicPay ou cartão de crédito via link, com taxa administrativa e parcelamento em até 6x com juros da operadora.</p>
   </footer>
   <script src="script.js"></script>
 </body>
