@@ -579,3 +579,27 @@ a.photo-card:hover { box-shadow: 0 14px 30px rgba(38,58,49,.12); transform: tran
   .whatsapp-float { bottom: 16px; height: 54px; right: 16px; width: 54px; }
 }
 .site-footer > div:last-child { grid-column: 1 / -1; }
+
+/* Correcao mobile fotos — 18/12/2026: nunca distorcer */
+img { max-width: 100%; }
+.photo-card img,
+.mais-pedidos-grid .photo-card img,
+.photo-card.featured img {
+  flex: none;
+  height: auto;
+  object-fit: cover;
+  object-position: center 35%;
+  width: 100%;
+}
+@media (max-width: 640px) {
+  .hero-visual { height: 340px; min-height: 0; }
+  .hero-visual img { height: 100%; min-height: 0; object-fit: cover; }
+  .photo-grid,
+  .mais-pedidos-grid { gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .photo-card img,
+  .mais-pedidos-grid .photo-card img { aspect-ratio: 4 / 5; }
+  .photo-card.featured { grid-column: span 2; }
+  .photo-card.featured img { aspect-ratio: 4 / 3; }
+  .mais-pedidos-grid .photo-card:last-child { grid-column: span 2; }
+  .mais-pedidos-grid .photo-card:last-child img { aspect-ratio: 3 / 2; }
+}
